@@ -36,4 +36,4 @@ HTML, CSS et JavaScript sans framework. GSAP 3 (ScrollTrigger, SplitText) pour l
 
 ## SEO : génération et déploiement
 
-Le générateur crée aussi robots.txt. Modifier SITE_REVISION dans _src/build-pages.mjs uniquement lorsqu'une modification significative est apportée aux pages principales ; les articles ont leurs propres dates. Le bilan AUDIT-SEO.md est à usage interne. Ne pas publier les sources _src ni la documentation si l'hébergement permet de les exclure.
+Le générateur crée aussi robots.txt. Modifier SITE_REVISION dans _src/build-pages.mjs uniquement lorsqu'une modification significative est apportée aux pages principales ; les articles ont leurs propres dates. Ne pas publier les sources _src ni la documentation si l'hébergement permet de les exclure.
