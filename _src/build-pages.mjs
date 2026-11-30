@@ -1453,7 +1453,7 @@ const quizCard = (B) => `<a class="testcard" href="${B}contact/#autodiagnostic">
 
 pages.push({
   slug: "ressources",
-  title: "Ressources et conseils web pour artisans et commerçants · MetriKs",
+  title: "Conseils web pour artisans et commerçants · MetriKs",
   desc: "Prix d'un site, fiche Google, avis clients, refonte : les conseils de MetriKs, agence web près du Havre, pour être trouvé et choisi sur internet.",
   schema: [
     crumbsLd("ressources", "Ressources"),

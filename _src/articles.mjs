@@ -62,7 +62,7 @@ Vous voulez d'abord savoir où vous en êtes ? Faites [l'autodiagnostic en une m
   {
     slug: "fiche-google-business-profile",
     title: "Fiche Google : 8 réglages pour apparaître sur la carte",
-    seoTitle: "Fiche Google Business Profile : 8 réglages pour la carte · MetriKs",
+    seoTitle: "Fiche Google Business Profile : 8 réglages · MetriKs",
     desc: "Catégorie, zone, horaires, photos, avis : les 8 réglages de votre fiche Google qui comptent le plus pour sortir sur Google Maps dans votre ville.",
     cat: "Référencement local",
     read: 7,
@@ -181,7 +181,7 @@ Pour aller plus loin sur votre visibilité locale, lisez notre guide de [la fich
   {
     slug: "refonte-site-sans-perdre-referencement",
     title: "Refaire son site sans perdre sa place sur Google",
-    seoTitle: "Refonte de site sans perdre son référencement : la méthode · MetriKs",
+    seoTitle: "Refonte de site sans perdre son SEO · MetriKs",
     desc: "Inventaire des pages, redirections 301, même nom de domaine, Search Console : la méthode pour refaire votre site sans perdre votre place sur Google.",
     cat: "Refonte",
     read: 7,
