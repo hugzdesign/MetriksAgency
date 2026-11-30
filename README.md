@@ -33,3 +33,7 @@ Le site utilise le style "harmonie" : Tactic en graisses légères, mot clé en 
 ## Technique
 
 HTML, CSS et JavaScript sans framework. GSAP 3 (ScrollTrigger, SplitText) pour les animations et les transitions entre pages, Lenis pour le défilement fluide, Three.js pour la galerie de l'accueil. Tout est hébergé localement : aucun appel à un CDN. Le code source de la galerie se trouve dans _src/scene.js ; il est compilé dans assets/js/scene.js avec esbuild. Les anciennes adresses sport.html et business.html redirigent vers les pages Clubs sportifs et Création de site internet.
+
+## SEO : génération et déploiement
+
+Le générateur crée aussi robots.txt. Modifier SITE_REVISION dans _src/build-pages.mjs uniquement lorsqu'une modification significative est apportée aux pages principales ; les articles ont leurs propres dates. Le bilan AUDIT-SEO.md est à usage interne. Ne pas publier les sources _src ni la documentation si l'hébergement permet de les exclure.

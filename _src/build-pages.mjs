@@ -10,7 +10,7 @@ import { ARTICLES } from "./articles.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://metriksagency.com/";
-const TODAY = new Date().toISOString().slice(0, 10);
+const SITE_REVISION = "2026-11-30"; // À actualiser après une modification significative des pages principales.
 
 // Données partagées avec le navigateur (projets, affiches, clubs)
 const sandbox = { window: {} };
@@ -517,8 +517,12 @@ function tones(html) {
 function page({ slug, title, desc, current, main, schema = [], home = false, bandWords, ogType = "website" }) {
   const B = slug ? "../".repeat(slug.split("/").length) : "";
   const url = SITE + (slug ? slug + "/" : "");
-  const org = { "@type": "ProfessionalService", "@id": SITE + "#organization" };
+  const website = { "@type": "WebSite", "@id": SITE + "#website", url: SITE, name: "MetriKs Agency", inLanguage: "fr-FR", publisher: { "@id": SITE + "#organization" } };
   const graph = [...schema];
+  if (!graph.some(n => n["@id"] === ORG["@id"])) graph.push(ORG);
+  if (!graph.some(n => n["@id"] === website["@id"])) graph.push(website);
+  if (ogType === "article" && !graph.some(n => n["@id"] === SITE + "ressources/#blog")) graph.push({ "@type": "Blog", "@id": SITE + "ressources/#blog", url: SITE + "ressources/", name: "Ressources MetriKs", publisher: { "@id": ORG["@id"] } });
+  graph.push({ "@type": "WebPage", "@id": url + "#webpage", url, name: title, description: desc, inLanguage: "fr-FR", isPartOf: { "@id": website["@id"] }, publisher: { "@id": ORG["@id"] } });
   const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2).replace(/\n/g, "\n  ");
   return `<!doctype html>
 <html lang="fr" data-style="harmonie"${B ? ` data-base="${B}"` : ""} data-page="${slug || "accueil"}">
@@ -535,7 +539,13 @@ function page({ slug, title, desc, current, main, schema = [], home = false, ban
   <meta property="og:image" content="${SITE}assets/img/og-image.jpg" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:site_name" content="MetriKs Agency" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="MetriKs Agency – agence web près du Havre" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${esc(title)}" />
+  <meta name="twitter:description" content="${esc(desc)}" />
+  <meta name="twitter:image" content="${SITE}assets/img/og-image.jpg" />
   <link rel="canonical" href="${url}" />
   <link rel="icon" href="${B}assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="${B}assets/img/favicon-32.png" type="image/png" sizes="32x32" />
@@ -597,7 +607,7 @@ const ORG = {
   description: "Agence web basée à Montivilliers, près du Havre : création et refonte de sites internet, référencement local, identité visuelle, logiciels sur mesure et automatisation pour les entreprises, commerces, artisans et clubs sportifs, partout en France.",
   url: SITE,
   image: SITE + "assets/img/og-image.jpg",
-  logo: SITE + "assets/img/apple-touch-icon.png",
+  logo: SITE + "assets/img/logos/metriks.png",
   email: EMAIL,
   telephone: "+33 6 47 96 20 37",
   contactPoint: { "@type": "ContactPoint", telephone: "+33 6 47 96 20 37", email: EMAIL, contactType: "customer service", areaServed: "FR", availableLanguage: "French" },
@@ -609,7 +619,6 @@ const ORG = {
     { "@type": "AdministrativeArea", name: "Seine-Maritime" }, { "@type": "AdministrativeArea", name: "Normandie" }, { "@type": "Country", name: "France" },
   ],
   knowsAbout: ["Création de site internet", "Refonte de site web", "Référencement local", "Identité visuelle", "Logiciel sur mesure", "CRM", "Portail client", "Automatisation des tâches"],
-  sameAs: D.projects.map((p) => p.url).filter(Boolean),
 };
 const crumbsLd = (slug, name, trail = []) => ({
   "@type": "BreadcrumbList",
@@ -638,8 +647,8 @@ const pages = [];
 pages.push({
   slug: "",
   home: true,
-  title: "MetriKs · Agence web à Montivilliers, près du Havre",
-  desc: "Sites internet, logiciels sur mesure et automatisations pour les entreprises qui aiment leur métier. Agence web à Montivilliers, près du Havre.",
+  title: "Agence web Le Havre et Montivilliers | MetriKs Agency",
+  desc: "Agence web à Montivilliers près du Havre : création de site internet, SEO local et identité visuelle pour entreprises. Diagnostic offert.",
   schema: [ORG, { "@type": "WebSite", "@id": SITE + "#website", url: SITE, name: "MetriKs Agency", inLanguage: "fr-FR", publisher: { "@id": SITE + "#organization" } }],
   main: (B) => `<!-- HERO -->
     <section class="hero" id="top" aria-labelledby="hero-title">
@@ -659,7 +668,7 @@ pages.push({
         <div class="hero__foot">
           <div class="hero__lead">
             <p class="hero__for">Pour les <span class="rotator" data-rotator><span>restaurants</span></span></p>
-            <p>Vous avez mis des années à bâtir votre savoir-faire. MetriKs lui construit ${hl("un site à sa hauteur")}, celui dont vous donnerez l'adresse avec fierté. Agence web à Montivilliers, près du Havre, pour toute la France.</p>
+            <p>Vous avez mis des années à bâtir votre savoir-faire. MetriKs lui construit ${hl("un site à sa hauteur")}, celui dont vous donnerez l'adresse avec fierté. Création de sites internet à Montivilliers, près du Havre, pour toute la France.</p>
           </div>
           <div class="hero__actions">
             ${btn(B + "contact/", "Réserver mon diagnostic offert")}
@@ -777,7 +786,7 @@ pages.push({
   desc: "Création de site internet sur-mesure au Havre, à Montivilliers et partout en France. Un site rapide, pensé pour le téléphone, qui donne envie de vous appeler.",
   schema: [crumbsLd("creation-site-internet", "Création de site internet"), serviceLd("creation-site-internet", "Création de site internet", "Création de sites internet vitrines sur-mesure, rapides et pensés pour le mobile."), faqLd(creaFaq)],
   main: (B) => `${phero({
-    B, kind: "stack", kw: "Création de site internet", crumb: "Création de site internet",
+    B, kind: "stack", kw: "Création de site internet au Havre", crumb: "Création de site internet",
     lines: ["Un site qui", "vous <em>ressemble.</em>"],
     lead: `Votre site parle à votre place quand vous êtes sur un chantier, en cuisine ou avec une cliente. MetriKs le dessine pour qu'il donne la même impression que vous en vrai : ${hl("celle d'un pro à qui on a envie de confier son projet.")}`,
     ctas: btn(B + "contact/", "Réserver mon diagnostic") + btn(B + "realisations/", "Voir les réalisations", "line"),
@@ -940,7 +949,7 @@ pages.push({
   desc: "Votre site a vieilli ? MetriKs refait votre site internet sans perdre votre place sur Google. Au Havre, à Montivilliers et partout en France.",
   schema: [crumbsLd("refonte-site-internet", "Refonte de site internet"), serviceLd("refonte-site-internet", "Refonte de site internet", "Refonte complète de sites internet avec conservation du référencement."), faqLd(refFaq)],
   main: (B) => `${phero({
-    B, kind: "wipe", kw: "Refonte de site internet", crumb: "Refonte de site internet",
+    B, kind: "wipe", kw: "Refonte de site internet au Havre", crumb: "Refonte de site internet",
     lines: ["Retrouvez la fierté", "de <em>votre site.</em>"],
     lead: `Vous hésitez à donner l'adresse de votre site ? MetriKs lui redonne une allure à la hauteur de votre travail, ${hl("sans perdre la place déjà gagnée sur Google.")}`,
     ctas: btn(B + "contact/", "Faire le diagnostic de mon site") + btn(B + "realisations/", "Voir les réalisations", "line"),
@@ -994,7 +1003,7 @@ pages.push({
   desc: "Soyez trouvé quand on cherche votre métier dans votre ville. MetriKs travaille votre site et votre fiche Google, au Havre, à Montivilliers et ailleurs.",
   schema: [crumbsLd("referencement-local", "Référencement local"), serviceLd("referencement-local", "Référencement local", "Référencement local sur Google et Google Maps : fiche d'établissement, pages locales, avis clients."), faqLd(seoFaq)],
   main: (B) => `${phero({
-    B, kind: "search", kw: "Référencement local", crumb: "Référencement local",
+    B, kind: "search", kw: "Référencement local au Havre", crumb: "Référencement local",
     lines: ["Quand on vous cherche,", "<em>on vous trouve.</em>"],
     lead: `19 h, une fuite sous l'évier. Votre futur client sort son téléphone et tape votre métier suivi de sa ville. MetriKs ${hl("place votre nom sous ses yeux.")}`,
     ctas: btn(B + "contact/", "Réserver mon diagnostic") + btn(B + "#services", "Tous les services", "line"),
@@ -1043,7 +1052,7 @@ pages.push({
   desc: "Logo, couleurs, typographies, cartes de visite : MetriKs crée des identités visuelles qu'on reconnaît au premier coup d'œil, pour entreprises et clubs.",
   schema: [crumbsLd("identite-visuelle", "Identité visuelle"), serviceLd("identite-visuelle", "Identité visuelle", "Création de logo, charte graphique et supports imprimés."), faqLd(idFaq)],
   main: (B) => `${phero({
-    B, kind: "cards", kw: "Identité visuelle", crumb: "Identité visuelle",
+    B, kind: "cards", kw: "Identité visuelle au Havre", crumb: "Identité visuelle",
     lines: ["Une image", "qu'on <em>reconnaît.</em>"],
     lead: `Votre logo sur la camionnette, votre carte posée sur un comptoir, votre page Instagram. Chaque fois qu'on croise votre nom, ${hl("on doit penser à vous et à personne d'autre.")}`,
     ctas: btn(B + "contact/", "Parler de mon identité") + btn(B + "clubs-sportifs/", "Voir les rebrandings", "line"),
@@ -1338,11 +1347,11 @@ pages.push({
 /* ---------------- Clubs sportifs ---------------- */
 pages.push({
   slug: "clubs-sportifs",
-  title: "Clubs sportifs : affiches, rebranding et site · MetriKs",
+  title: "Graphiste sportif : affiches et sites de clubs | MetriKs",
   desc: "Affiches jour de match, compositions, scores, rebranding et site internet : MetriKs donne à votre club une image à la hauteur de ses ambitions.",
   schema: [crumbsLd("clubs-sportifs", "Clubs sportifs"), serviceLd("clubs-sportifs", "Communication visuelle pour clubs sportifs", "Affiches jour de match, rebranding et sites internet pour clubs sportifs.")],
   main: (B) => `${phero({
-    B, kind: "fan", kw: "Clubs sportifs", crumb: "Clubs sportifs",
+    B, kind: "fan", kw: "Graphisme et communication sportive", crumb: "Clubs sportifs",
     lines: ["Les clubs aussi", "ont leur <em>vitrine.</em>"],
     lead: `Le jour de match, vos supporters découvrent votre affiche avant d'entrer dans le stade. MetriKs la dessine pour qu'ils aient hâte d'y être, et donne à votre club ${hl("une image à la hauteur de ses ambitions.")}`,
     ctas: btn(B + "contact/", "Parler de mon club") + btn("#rebranding", "Voir les rebrandings", "line"),
@@ -1533,9 +1542,7 @@ for (const p of pages) {
 // Sitemap
 const sm = pages.map((p) => `  <url>
     <loc>${SITE}${p.slug ? p.slug + "/" : ""}</loc>
-    <lastmod>${p.lastmod || TODAY}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>${p.slug ? (SERVICES.some((s) => s.slug === p.slug) ? "0.9" : p.slug.startsWith("ressources/") ? "0.6" : "0.7") : "1.0"}</priority>
+    <lastmod>${p.lastmod || SITE_REVISION}</lastmod>
   </url>`).join("\n");
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -1543,3 +1550,6 @@ ${sm}
 </urlset>
 `);
 console.log("écrit sitemap.xml");
+
+// Autorise les ressources nécessaires au rendu et indique le sitemap.
+fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /_src/\nSitemap: ${SITE}sitemap.xml\n`);
