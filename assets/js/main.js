@@ -145,7 +145,7 @@
   }
   function thumb(p) {
     return p.captures && p.captures.length
-      ? '<img src="' + B + 'assets/img/web/' + p.captures[0] + '" alt="Capture du site ' + esc(p.name) + '" loading="lazy" width="1280" height="800">'
+      ? '<img src="' + B + 'assets/img/web/' + p.captures[0] + '" alt="' + esc(p.previewAlt || ("Capture du site " + p.name)) + '" loading="lazy" width="1280" height="800">'
       : mock(p);
   }
   var projectsEl = $("[data-projects]");
@@ -352,12 +352,13 @@
       console.info("MetriKs : lancez un serveur local pour voir la galerie 3D (voir LISEZ-MOI.txt).");
     }
     var galleryItems = [];
+    var heroProjects = D.projects.filter(function (p) { return !p.listOnly; });
     var gi = 0;
     var posterPick = [0, 3, 6, 9, 7, 1, 11, 14];
     for (var v = 0; v < 6; v++) {
-      D.projects.forEach(function (p, k) {
+      heroProjects.forEach(function (p, k) {
         galleryItems.push({ type: "screen", project: p, variant: (v + k) % 3 });
-        if ((v * D.projects.length + k) % 2 === 1) {
+        if ((v * heroProjects.length + k) % 2 === 1) {
           var idx = posterPick[gi++ % posterPick.length];
           var pp = D.posters[idx];
           galleryItems.push({ type: "poster", file: pp.file, ratio: pp.ratio, index: idx });
