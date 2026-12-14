@@ -1246,6 +1246,7 @@ const CASES = {
     text: `Où joue l'équipe ce week-end ? Les supporters ne devraient pas avoir à retrouver une publication pour le savoir. Le site officiel rassemble ${hl("le calendrier, les actualités et le classement")} aux couleurs du club.`,
     detail: "Les parents et supporters peuvent consulter le calendrier depuis l’accueil. Les partenaires disposent d’un espace dédié, distinct des actualités sportives.",
     service: ["clubs-sportifs", "Créer le site de mon club"],
+    guide: "site-club-sportif-benevoles",
     tags: ["Site de club", "Calendrier et résultats", "Espace partenaires"],
   },
   "gilles-peinture": {
@@ -1283,7 +1284,7 @@ ${D.projects.map((p, i) => {
             <p>${c.text}</p>${c.detail ? `
             <p class="case__detail">${c.detail}</p>` : ""}
             <ul class="case__tags">${c.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
-            <a class="btn btn--line" href="${p.url}" target="_blank" rel="noopener"><span>Visiter ${host}</span>${ARROW}</a>${c.service ? `\n            <p class="case__links"><a class="prose-link" href="${B}${c.service[0]}/">${c.service[1]}</a><a class="prose-link" href="${B}contact/#${c.service[0] === "clubs-sportifs" ? "devis-sport" : "devis"}">Demander un devis</a></p>` : ""}
+            <a class="btn btn--line" href="${p.url}" target="_blank" rel="noopener"><span>Visiter ${host}</span>${ARROW}</a>${c.service ? `\n            <p class="case__links"><a class="prose-link" href="${B}${c.service[0]}/">${c.service[1]}</a><a class="prose-link" href="${B}contact/#${c.service[0] === "clubs-sportifs" ? "devis-sport" : "devis"}">Demander un devis</a>${c.guide ? `<a class="prose-link" href="${B}ressources/${c.guide}/">Lire le guide pour les clubs</a>` : ""}</p>` : ""}
           </div>
           <div class="case__shots${p.captures.length === 1 ? " case__shots--single" : ""}">
 ${p.captures.length ? p.captures.map((f, k) => `            <figure class="case__shot case__shot--${k}">${img(B, "assets/img/web/" + f, p.captures.length === 1 && p.previewAlt ? p.previewAlt : `${p.name} : capture ${k + 1} du site`, 1280, 800, ' loading="lazy"')}</figure>`).join("\n") : `            <figure class="case__shot case__shot--0" data-mock="${i}"></figure>`}
@@ -1413,7 +1414,7 @@ pages.push({
       content: offer([
         ["Affiches jour de match", `Annonce, composition, score, résultat : ${hl("un visuel prêt pour chaque temps fort")}, à vos couleurs.`],
         ["Rebranding complet", `Couleurs, typographies, gabarits : une identité que vos supporters ${hl("reconnaissent au premier coup d'œil.")}`],
-        ["Le site du club", `Calendrier, résultats et partenaires en un seul endroit. Voyez comment cela se traduit sur <a class="prose-link" href="${B}realisations/#case-bayeux-fc">le site du Bayeux FC</a>.`],
+        ["Le site du club", `Calendrier, résultats et partenaires en un seul endroit. Voyez comment cela se traduit sur <a class="prose-link" href="${B}realisations/#case-bayeux-fc">le site du Bayeux FC</a>. Pour préparer le vôtre, lisez <a class="prose-link" href="${B}ressources/site-club-sportif-benevoles/">le guide du site de club</a>.`],
       ]),
     })}
 
@@ -1538,7 +1539,9 @@ pages.push({
 });
 
 for (const a of ARTICLES) {
-  const others = ARTICLES.filter((x) => x.slug !== a.slug).sort((x, y) => (y.cat === a.cat) - (x.cat === a.cat) || y.date.localeCompare(x.date)).slice(0, 3);
+  const others = a.relatedSlugs ? a.relatedSlugs.map(art) : ARTICLES
+    .filter((x) => x.slug !== a.slug && (!x.relatedInCategoryOnly || x.cat === a.cat))
+    .sort((x, y) => (y.cat === a.cat) - (x.cat === a.cat) || y.date.localeCompare(x.date)).slice(0, 3);
   pages.push({
     slug: "ressources/" + a.slug,
     current: "ressources",
