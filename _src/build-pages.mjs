@@ -647,8 +647,9 @@ const pages = [];
 pages.push({
   slug: "",
   home: true,
+  lastmod: "2026-12-14",
   title: "Agence web Le Havre et Montivilliers | MetriKs Agency",
-  desc: "Agence web à Montivilliers près du Havre : création de site internet, SEO local et identité visuelle pour entreprises. Diagnostic offert.",
+  desc: "Sites sur mesure, référencement local et identité visuelle pour artisans et entreprises au Havre et à Montivilliers. Diagnostic offert de 45 min.",
   schema: [ORG, { "@type": "WebSite", "@id": SITE + "#website", url: SITE, name: "MetriKs Agency", inLanguage: "fr-FR", publisher: { "@id": SITE + "#organization" } }],
   main: (B) => `<!-- HERO -->
     <section class="hero" id="top" aria-labelledby="hero-title">
@@ -778,18 +779,19 @@ const creaFaq = [
   ["Combien de temps faut-il pour créer mon site ?", "Le délai dépend de la taille du site et du temps qu'il faut pour réunir vos textes et vos photos. MetriKs vous donne un calendrier dès le départ, et vous suivez chaque étape dans votre espace client."],
   ["Je ne suis pas en Normandie. MetriKs peut-il créer mon site ?", "Oui. MetriKs est basé à Montivilliers, près du Havre, et travaille avec des entreprises partout en France. Les rendez-vous se font en visio et le suivi passe par votre espace client."],
   ["Pourquoi choisir une agence web près du Havre ?", "Vous gardez un interlocuteur qui connaît votre ville et vos clients. MetriKs vous rencontre, comprend votre métier et reste joignable après la mise en ligne, au téléphone comme dans votre espace client."],
-  ["Mon site sera-t-il visible sur Google ?", "MetriKs construit chaque site sur les bases du référencement : une structure propre, des titres et des descriptions soignés, des pages rapides. Pour ressortir dans votre ville, le <a href=\"../referencement-local/\">référencement local</a> va plus loin."],
+  ["Mon site sera-t-il visible sur Google ?", "MetriKs construit chaque site sur les bases du référencement : une structure propre, des titres et des descriptions soignés, des pages rapides. Pour être plus facile à trouver dans votre ville, découvrez le <a href=\"../referencement-local/\">référencement local</a>."],
 ];
 pages.push({
   slug: "creation-site-internet",
-  title: "Création de site internet Le Havre, Montivilliers · MetriKs",
-  desc: "Création de site internet sur-mesure au Havre, à Montivilliers et partout en France. Un site rapide, pensé pour le téléphone, qui donne envie de vous appeler.",
+  lastmod: "2026-12-14",
+  title: "Création de site internet au Havre et à Montivilliers | MetriKs",
+  desc: "Sites vitrines sur mesure pour artisans et commerçants au Havre et à Montivilliers. Découvrez nos réalisations et demandez un devis personnalisé.",
   schema: [crumbsLd("creation-site-internet", "Création de site internet"), serviceLd("creation-site-internet", "Création de site internet", "Création de sites internet vitrines sur-mesure, rapides et pensés pour le mobile."), faqLd(creaFaq)],
   main: (B) => `${phero({
     B, kind: "stack", kw: "Création de site internet au Havre", crumb: "Création de site internet",
     lines: ["Un site qui", "vous <em>ressemble.</em>"],
     lead: `Votre site parle à votre place quand vous êtes sur un chantier, en cuisine ou avec une cliente. MetriKs le dessine pour qu'il donne la même impression que vous en vrai : ${hl("celle d'un pro à qui on a envie de confier son projet.")}`,
-    ctas: btn(B + "contact/", "Réserver mon diagnostic") + btn(B + "realisations/", "Voir les réalisations", "line"),
+    ctas: btn(B + "contact/", "Demander un devis") + btn(B + "realisations/", "Voir les réalisations", "line"),
     visual: visStack(B, ["institut-beaute-montivilliers-1.webp", "Site de l'Institut de Beauté de Montivilliers"], ["rmc-batiment-1.webp", "Site de RMC Bâtiment"]),
   })}
 
@@ -809,7 +811,8 @@ pages.push({
       title: "Au Havre et à Montivilliers,<br /><em>à deux pas de chez vous.</em>",
       body: [
         `MetriKs est installé à Montivilliers, aux portes du Havre. Vous préférez parler de votre projet en face ? MetriKs peut venir vous voir ${hl("dans votre boutique, votre atelier ou votre cabinet.")}`,
-        `Vos clients tapent votre métier suivi de leur ville. MetriKs écrit votre site avec leurs mots et le relie à votre fiche Google, pour que vous sortiez ${hl("dans les résultats comme sur la carte.")}`,
+        `Deux besoins, deux sites : chez l'<a class="prose-link" href="${B}realisations/#case-institut-beaute-montivilliers">Institut de Beauté de Montivilliers</a>, on passe des soins à la réservation. Chez <a class="prose-link" href="${B}realisations/#case-gilles-peinture">Gilles Peinture</a>, près de Fécamp, on voit les chantiers avant de demander un devis.`,
+        `Vous voulez savoir ce que votre projet coûterait ? Après le diagnostic offert, MetriKs vous propose un devis adapté à vos pages et à vos besoins. Voici <a class="prose-link" href="${B}ressources/prix-site-internet-artisan-commercant/">les éléments qui font varier le prix</a>.`,
       ],
       aside: zones(B),
     })}
@@ -821,7 +824,7 @@ pages.push({
         ["Vous donnez l'adresse avec fierté", `Un design dessiné pour votre métier, à partir de zéro. ${hl("Il ne ressemble à aucun autre site")} de votre ville.`],
         ["On vous appelle en un geste", `MetriKs pense votre site d'abord pour le téléphone : votre numéro, vos horaires et votre adresse restent ${hl("à portée de pouce.")}`],
         ["Vos visiteurs restent", `MetriKs code chaque site à la main, sans surcharge. Les pages s'affichent ${hl("en un clin d'œil")} et vos visiteurs n'ont pas le temps de partir.`],
-        ["Google vous connaît dès le premier jour", `Titres, textes, structure : MetriKs prépare votre référencement ${hl("dès la conception du site.")}`],
+        ["Les bases du référencement sont en place", `Titres, textes, structure : MetriKs prépare votre référencement ${hl("dès la conception du site.")}`],
       ]),
     })}
 
@@ -842,7 +845,7 @@ pages.push({
       <div class="wrap">
         <div class="sites__head">
           <h2 class="h-xl split" id="sites-title">Ils ont franchi <em>le pas.</em></h2>
-          <p>Deux entreprises normandes, deux métiers, ${hl("deux sites qui leur ressemblent.")}</p>
+          <p>Des entreprises et un club en Normandie. ${hl("Chaque site répond à un besoin différent.")}</p>
         </div>
         <ol class="projects" data-projects></ol>
       </div>
@@ -851,7 +854,7 @@ pages.push({
 
     ${section({ id: "questions", title: "Vos <em>questions.</em>", content: faq(creaFaq) })}
 
-    ${reads(B, ["prix-site-internet-artisan-commercant", "site-artisan-elements-indispensables"])}
+    ${reads(B, ["prix-site-internet-artisan-commercant", "site-artisan-elements-indispensables", "site-internet-artisan-le-havre"])}
 
     ${related(B, "creation-site-internet")}
 
@@ -1230,22 +1233,33 @@ pages.push({
 /* ---------------- Réalisations ---------------- */
 const CASES = {
   "institut-beaute-montivilliers": {
-    text: `Un univers doux et lumineux, fidèle à l'ambiance de l'institut. Les prestations et ${hl("la prise de rendez-vous se trouvent en un geste")}, et les formations ont leur propre espace.`,
-    tags: ["Création de site", "Prise de rendez-vous", "Pensé pour le téléphone"],
+    text: `L'institut accueille à la fois des clientes qui veulent réserver un soin et des professionnelles qui cherchent une formation. Le site sépare ces deux parcours dès l'accueil.`,
+    detail: `Pour le Head Spa, on peut lire les rituels ou ${hl("ouvrir la réservation sur Planity")}. Les formations ont chacune leur page, à part des prestations du salon.`,
+    service: ["creation-site-internet", "Créer un site avec réservation"],
+    tags: ["Création de site", "Planity", "Pages de formation"],
   },
   "rmc-batiment": {
     text: `Des chantiers montrés en grand, des prestations claires et ${hl("un contact visible sur chaque page")} pour qu'une visite devienne une demande de devis.`,
     tags: ["Création de site", "Galerie de chantiers", "Demande de devis"],
   },
   "bayeux-fc": {
-    text: `Le site officiel du club, aux couleurs bleu et jaune. Actualités, calendrier, classement et équipes se consultent en un coup d'œil, et ${hl("le mur de partenaires donne envie de rejoindre l'aventure.")}`,
+    text: `Où joue l'équipe ce week-end ? Les supporters ne devraient pas avoir à retrouver une publication pour le savoir. Le site officiel rassemble ${hl("le calendrier, les actualités et le classement")} aux couleurs du club.`,
+    detail: "Les parents et supporters peuvent consulter le calendrier depuis l’accueil. Les partenaires disposent d’un espace dédié, distinct des actualités sportives.",
+    service: ["clubs-sportifs", "Créer le site de mon club"],
     tags: ["Site de club", "Calendrier et résultats", "Espace partenaires"],
+  },
+  "gilles-peinture": {
+    text: `Pour un chantier de peinture, les clients veulent d'abord savoir si l'artisan se déplace chez eux et voir le résultat de son travail. Le site situe Gilles Peinture à Saint-Léonard, près de Fécamp, et présente ses prestations intérieures et extérieures.`,
+    detail: `La galerie montre des chantiers réels. Depuis l'accueil, un prospect peut ${hl("voir les travaux, vérifier la zone d'intervention puis joindre l'artisan")} pour demander un devis.`,
+    service: ["creation-site-internet", "Créer un site pour mon activité"],
+    tags: ["Site d'artisan", "Galerie de chantiers", "Zone d'intervention"],
   },
 };
 pages.push({
   slug: "realisations",
+  lastmod: "2026-12-14",
   title: "Réalisations : sites internet créés par MetriKs",
-  desc: "Les sites internet créés par MetriKs pour des entreprises normandes, de l'institut de beauté au Bayeux FC, et les visuels réalisés pour des clubs sportifs.",
+  desc: "Découvrez les sites créés pour Gilles Peinture, l’Institut de Beauté à Montivilliers et le Bayeux FC : chantiers, réservations et vie du club.",
   schema: [crumbsLd("realisations", "Réalisations")],
   main: (B) => `${phero({
     B, kind: "stack", kw: "Réalisations", crumb: "Réalisations",
@@ -1266,12 +1280,13 @@ ${D.projects.map((p, i) => {
           <div class="case__text">
             <p class="case__meta"><span>${p.sector}</span><span>${p.place}</span></p>
             <h2 class="case__name" id="case-${p.slug}">${p.name}</h2>
-            <p>${c.text}</p>
+            <p>${c.text}</p>${c.detail ? `
+            <p class="case__detail">${c.detail}</p>` : ""}
             <ul class="case__tags">${c.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
-            <a class="btn btn--line" href="${p.url}" target="_blank" rel="noopener"><span>Visiter ${host}</span>${ARROW}</a>
+            <a class="btn btn--line" href="${p.url}" target="_blank" rel="noopener"><span>Visiter ${host}</span>${ARROW}</a>${c.service ? `\n            <p class="case__links"><a class="prose-link" href="${B}${c.service[0]}/">${c.service[1]}</a><a class="prose-link" href="${B}contact/">Demander un devis</a></p>` : ""}
           </div>
-          <div class="case__shots">
-${p.captures.length ? p.captures.map((f, k) => `            <figure class="case__shot case__shot--${k}">${img(B, "assets/img/web/" + f, `${p.name} : capture ${k + 1} du site`, 1280, 800, ' loading="lazy"')}</figure>`).join("\n") : `            <figure class="case__shot case__shot--0" data-mock="${i}"></figure>`}
+          <div class="case__shots${p.captures.length === 1 ? " case__shots--single" : ""}">
+${p.captures.length ? p.captures.map((f, k) => `            <figure class="case__shot case__shot--${k}">${img(B, "assets/img/web/" + f, p.captures.length === 1 && p.previewAlt ? p.previewAlt : `${p.name} : capture ${k + 1} du site`, 1280, 800, ' loading="lazy"')}</figure>`).join("\n") : `            <figure class="case__shot case__shot--0" data-mock="${i}"></figure>`}
           </div>
         </div>
       </article>`;
@@ -1347,14 +1362,15 @@ pages.push({
 /* ---------------- Clubs sportifs ---------------- */
 pages.push({
   slug: "clubs-sportifs",
-  title: "Graphiste sportif : affiches et sites de clubs | MetriKs",
-  desc: "Affiches jour de match, compositions, scores, rebranding et site internet : MetriKs donne à votre club une image à la hauteur de ses ambitions.",
-  schema: [crumbsLd("clubs-sportifs", "Clubs sportifs"), serviceLd("clubs-sportifs", "Communication visuelle pour clubs sportifs", "Affiches jour de match, rebranding et sites internet pour clubs sportifs.")],
+  lastmod: "2026-12-14",
+  title: "Graphiste sportif : visuels football et sites de clubs | MetriKs",
+  desc: "Affiches Matchday, visuels de joueurs et de coachs, identités et sites de clubs. MetriKs accompagne les clubs, les joueurs et les agences sportives.",
+  schema: [crumbsLd("clubs-sportifs", "Clubs sportifs"), serviceLd("clubs-sportifs", "Graphisme sportif et sites de clubs", "Visuels de match pour clubs, joueurs, coachs et agences sportives, identités visuelles et sites de clubs.")],
   main: (B) => `${phero({
     B, kind: "fan", kw: "Graphisme et communication sportive", crumb: "Clubs sportifs",
     lines: ["Les clubs aussi", "ont leur <em>vitrine.</em>"],
-    lead: `Le jour de match, vos supporters découvrent votre affiche avant d'entrer dans le stade. MetriKs la dessine pour qu'ils aient hâte d'y être, et donne à votre club ${hl("une image à la hauteur de ses ambitions.")}`,
-    ctas: btn(B + "contact/", "Parler de mon club") + btn("#rebranding", "Voir les rebrandings", "line"),
+    lead: `Affiche de match pour un joueur, série de visuels pour une agence, identité et site pour un club : MetriKs crée ${hl("des visuels pensés pour le football et ceux qui le font vivre.")}`,
+    ctas: btn(B + "contact/", "Parler de mon projet sportif") + btn("#visuels-football", "Voir l’offre graphisme", "line"),
     visual: visPosters(B),
   })}
 
@@ -1397,11 +1413,20 @@ pages.push({
       content: offer([
         ["Affiches jour de match", `Annonce, composition, score, résultat : ${hl("un visuel prêt pour chaque temps fort")}, à vos couleurs.`],
         ["Rebranding complet", `Couleurs, typographies, gabarits : une identité que vos supporters ${hl("reconnaissent au premier coup d'œil.")}`],
-        ["Le site du club", `Calendrier, résultats, partenaires et inscriptions réunis dans un site que ${hl("vos licenciés ouvrent avec plaisir.")}`],
+        ["Le site du club", `Calendrier, résultats et partenaires en un seul endroit. Voyez comment cela se traduit sur <a class="prose-link" href="${B}realisations/#case-bayeux-fc">le site du Bayeux FC</a>.`],
       ]),
     })}
 
-    ${contactCta(B, `Parlons de votre club : ${hl("45 minutes offertes")} pour faire le point sur votre image, vos réseaux et votre site. En rendez-vous près du Havre ou en visio. Sans engagement.`)}`,
+    ${section({
+      id: "visuels-football", title: "Pour les joueurs, les coachs<br /><em>et les agences.</em>",
+      intro: "Une affiche pour un match important ou des visuels chaque semaine : on définit les formats et le rythme selon votre calendrier.",
+      content: offer([
+        ["Joueurs et coachs", "Une affiche Matchday en story ou en publication, un visuel de signature ou un cap de carrière : choisissez les moments que vous voulez raconter."],
+        ["Agences de joueurs", "Une série de visuels cohérente pour plusieurs joueurs, avec des déclinaisons en story et en post. Le rythme peut être régulier, selon vos échéances."],
+      ]),
+    })}
+
+    ${contactCta(B, `Vous avez un match, une série de visuels ou un site de club en tête ? ${hl("Parlons des formats et du calendrier")}, près du Havre ou en visio. Sans engagement.`)}`,
 });
 
 /* ---------------- Contact ---------------- */
@@ -1453,6 +1478,7 @@ const quizCard = (B) => `<a class="testcard" href="${B}contact/#autodiagnostic">
 
 pages.push({
   slug: "ressources",
+  lastmod: "2026-12-14",
   title: "Conseils web pour artisans et commerçants · MetriKs",
   desc: "Prix d'un site, fiche Google, avis clients, refonte : les conseils de MetriKs, agence web près du Havre, pour être trouvé et choisi sur internet.",
   schema: [

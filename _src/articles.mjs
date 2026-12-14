@@ -661,4 +661,39 @@ Chez MetriKs, le calendrier est fixé dès le départ, et vous suivez chaque ét
 
 Réservez le [diagnostic offert](/contact/) de 45 minutes, découvrez [la création de site internet](/creation-site-internet/), ou faites d'abord [l'autodiagnostic en une minute](/contact/#autodiagnostic).`,
   },
+  {
+    slug: "site-internet-artisan-le-havre",
+    title: "Artisan au Havre : à quoi sert vraiment votre site internet ?",
+    seoTitle: "Site internet pour artisan au Havre : est-ce utile ? | MetriKs",
+    desc: "Quand un site aide vraiment un artisan du Havre à recevoir de meilleures demandes de devis, et quoi préparer avant d’investir.",
+    cat: "Création de site",
+    read: 3,
+    date: "2026-12-14",
+    intro: "Un client de Sainte-Adresse reçoit votre numéro par un voisin. Avant d’appeler, il cherche votre nom pour voir si vous faites le type de travaux dont il a besoin. C’est souvent là qu’un site d’artisan devient utile, même quand les clients arrivent par recommandation.",
+    md: `## Le vrai enjeu : recevoir les bonnes demandes
+
+Si votre carnet est plein mais que la moitié des appels concernent des travaux que vous ne prenez pas, vous n'avez pas besoin de plus d'appels. Vous avez besoin de faire comprendre ce que vous faites, où vous vous déplacez et quels chantiers vous acceptez.
+
+À l'inverse, si vous démarrez et manquez encore de photos, commencez par une [fiche Google bien renseignée](/ressources/fiche-google-business-profile/) et quelques réalisations que vous pouvez montrer. Un site sera plus utile quand il aura quelque chose de concret à raconter.
+
+## Une galerie qui répond aux questions du client
+
+Pour Gilles Peinture, à Saint-Léonard près de Fécamp, la [réalisation du site](/realisations/#case-gilles-peinture) part de trois questions simples : à quoi ressemblent les chantiers terminés ? Quels travaux l'artisan prend-il en charge ? Est-ce qu'il intervient chez moi ? La galerie, les prestations et la zone d'intervention donnent une réponse avant même le premier appel.
+
+Pour votre propre site, prenez deux chantiers que vous aimeriez refaire. Pour chacun, notez la commune, le problème de départ et ce que vous avez réalisé. Une photo du résultat avec trois lignes précises aide davantage à se projeter qu'une galerie de vingt images sans contexte.
+
+## Ce qu'il faut préparer avant de demander un devis
+
+- **Les projets que vous voulez recevoir.** Par exemple, « peinture intérieure après rénovation » est plus précis que « tous travaux de peinture ».
+- **Votre vraie zone d'intervention.** Indiquez les communes que vous couvrez réellement. Si vous allez à Harfleur pour un chantier complet mais pas pour une petite retouche, dites-le plutôt que de promettre le même service partout.
+- **Ce qui vous aide à répondre.** Pour un premier échange, la commune, le type de travaux et la période souhaitée suffisent souvent. Si une photo peut éviter un aller-retour, indiquez comment vous l'envoyer.
+
+> Pendant un mois, demandez à vos prospects comment ils vous ont trouvé et s'ils ont consulté le site. Une recommandation peut vous faire connaître, et le site leur donner la confiance nécessaire pour appeler. Ce sont deux choses différentes.
+
+## Par quoi commencer au Havre ?
+
+Si vous avez déjà un site, ouvrez-le sur votre téléphone et essayez de trouver ces trois réponses sans connaître l'entreprise : quels chantiers fait-elle, où intervient-elle et comment la joindre ? Si une réponse manque, corrigez-la avant d'envisager une refonte.
+
+Si vous partez de zéro, consultez [ce qui fait varier le prix d'un site d'artisan](/ressources/prix-site-internet-artisan-commercant/). Pour un projet au Havre, à Montivilliers ou autour, vous pouvez [demander un devis à MetriKs](/contact/) ou voir notre [offre de création de site internet](/creation-site-internet/).`,
+  },
 ];
