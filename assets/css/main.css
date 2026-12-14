@@ -896,6 +896,14 @@ html[data-palette="doux"] {
 .case__detail { margin-top: 12px; }
 .case__links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; }
 .prose-link { text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: .2em; }
+.devis, .devis__card { scroll-margin-top: 6rem; }
+.devis__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 3vw, 36px); }
+.devis__card { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: clamp(20px, 3vw, 36px); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.devis__card h3 { font-family: var(--f-display); font-size: clamp(1.25rem, 3vw, 1.65rem); line-height: 1.1; }
+.devis__card p, .devis__fallback { color: var(--chalk-2); }
+.devis__card .btn { margin-top: auto; white-space: normal; text-align: left; }
+.devis__fallback { margin-top: 1.5rem; overflow-wrap: anywhere; }
+@media (max-width: 720px) { .devis__grid { grid-template-columns: minmax(0, 1fr); } }
 
 .case__shot { aspect-ratio: 16 / 10; }
 .case__shot--0 { left: 0; top: 0; width: 80%; }

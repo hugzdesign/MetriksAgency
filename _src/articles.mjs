@@ -694,6 +694,6 @@ Pour votre propre site, prenez deux chantiers que vous aimeriez refaire. Pour ch
 
 Si vous avez déjà un site, ouvrez-le sur votre téléphone et essayez de trouver ces trois réponses sans connaître l'entreprise : quels chantiers fait-elle, où intervient-elle et comment la joindre ? Si une réponse manque, corrigez-la avant d'envisager une refonte.
 
-Si vous partez de zéro, consultez [ce qui fait varier le prix d'un site d'artisan](/ressources/prix-site-internet-artisan-commercant/). Pour un projet au Havre, à Montivilliers ou autour, vous pouvez [demander un devis à MetriKs](/contact/) ou voir notre [offre de création de site internet](/creation-site-internet/).`,
+Si vous partez de zéro, consultez [ce qui fait varier le prix d'un site d'artisan](/ressources/prix-site-internet-artisan-commercant/). Pour un projet au Havre, à Montivilliers ou autour, vous pouvez [demander un devis à MetriKs](/contact/#devis) ou voir notre [offre de création de site internet](/creation-site-internet/).`,
   },
 ];
