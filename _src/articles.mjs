@@ -696,4 +696,20 @@ Si vous avez déjà un site, ouvrez-le sur votre téléphone et essayez de trouv
 
 Si vous partez de zéro, consultez [ce qui fait varier le prix d'un site d'artisan](/ressources/prix-site-internet-artisan-commercant/). Pour un projet au Havre, à Montivilliers ou autour, vous pouvez [demander un devis à MetriKs](/contact/#devis) ou voir notre [offre de création de site internet](/creation-site-internet/).`,
   },
+  {
+    "slug": "site-club-sportif-benevoles",
+    "title": "Comment créer un site de club sportif que les bénévoles peuvent gérer ?",
+    "seoTitle": "Site de club sportif : comment le rendre simple à gérer ?",
+    "desc": "Calendrier, actualités et partenaires : les choix à faire pour créer un site de club sportif que vos bénévoles peuvent mettre à jour eux-mêmes.",
+    "cat": "Sites de club",
+    "read": 3,
+    "date": "2026-12-14",
+    "intro": "Vendredi soir, le match de samedi change de terrain. Le post Instagram est à jour, mais le site affiche toujours l’ancienne adresse. Si personne au club ne sait la modifier sans appeler le prestataire, le problème n’est pas le design.",
+    "relatedInCategoryOnly": true,
+    "relatedSlugs": [
+      "delai-creation-site-vitrine",
+      "refonte-site-sans-perdre-referencement"
+    ],
+    "md": "Voici ce que je prévoirais avant de lancer un site de club.\n\n## Mettez les infos du week-end à portée de pouce\n\nUn parent veut savoir à quelle heure joue son enfant et sur quel terrain. Un supporter cherche le prochain match de l’équipe première. Sur mobile, ils doivent pouvoir trouver le calendrier sans fouiller dans les actualités. Pour commencer, donnez la priorité à quatre infos : **l’équipe, la date, l’heure et le lieu**.\n\n## Donnez la main à ceux qui ont déjà l’info\n\nConfiez les horaires à la personne qui reçoit les changements de match, et les actualités à celle qui fait déjà la communication du club. Prévoyez un accès de secours pour éviter que tout repose sur un seul bénévole. Avant la mise en ligne, faites un test simple : demandez à l’un d’eux de changer l’heure d’un match depuis son téléphone, sans lui montrer la marche à suivre.\n\n## Donnez aux partenaires une place facile à trouver\n\nUne page dédiée permet de retrouver les entreprises qui soutiennent le club, même plusieurs mois après l’annonce d’un partenariat. Prévoyez des logos lisibles, un lien vers chaque entreprise si elle en a un, et un contact clair pour celles qui souhaitent vous rejoindre.\n\n## Le site du Bayeux FC, en pratique\n\nPour le [site officiel du Bayeux FC](https://bayeux-fc.fr/), j’ai réuni les actualités, le calendrier, le classement et les équipes au même endroit. Les familles et les supporters n’ont pas à chercher l’info dans plusieurs publications, et le club a un espace dédié pour présenter ses partenaires. [Voir la réalisation sur MetriKs](/realisations/#case-bayeux-fc).\n\nVous préparez le site de votre club ? Commencez par noter les trois informations qu’on vous demande le plus souvent. Ce sont celles que votre site doit rendre les plus faciles à trouver. [Découvrez comment MetriKs accompagne les clubs sportifs](/clubs-sportifs/).\n\n[Parler du site de votre club avec MetriKs](/contact/#devis-sport)."
+  },
 ];
