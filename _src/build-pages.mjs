@@ -791,7 +791,7 @@ pages.push({
     B, kind: "stack", kw: "Création de site internet au Havre", crumb: "Création de site internet",
     lines: ["Un site qui", "vous <em>ressemble.</em>"],
     lead: `Votre site parle à votre place quand vous êtes sur un chantier, en cuisine ou avec une cliente. MetriKs le dessine pour qu'il donne la même impression que vous en vrai : ${hl("celle d'un pro à qui on a envie de confier son projet.")}`,
-    ctas: btn(B + "contact/", "Demander un devis") + btn(B + "realisations/", "Voir les réalisations", "line"),
+    ctas: btn(B + "contact/#devis", "Demander un devis") + btn(B + "realisations/", "Voir les réalisations", "line"),
     visual: visStack(B, ["institut-beaute-montivilliers-1.webp", "Site de l'Institut de Beauté de Montivilliers"], ["rmc-batiment-1.webp", "Site de RMC Bâtiment"]),
   })}
 
@@ -1283,7 +1283,7 @@ ${D.projects.map((p, i) => {
             <p>${c.text}</p>${c.detail ? `
             <p class="case__detail">${c.detail}</p>` : ""}
             <ul class="case__tags">${c.tags.map((t) => `<li>${t}</li>`).join("")}</ul>
-            <a class="btn btn--line" href="${p.url}" target="_blank" rel="noopener"><span>Visiter ${host}</span>${ARROW}</a>${c.service ? `\n            <p class="case__links"><a class="prose-link" href="${B}${c.service[0]}/">${c.service[1]}</a><a class="prose-link" href="${B}contact/">Demander un devis</a></p>` : ""}
+            <a class="btn btn--line" href="${p.url}" target="_blank" rel="noopener"><span>Visiter ${host}</span>${ARROW}</a>${c.service ? `\n            <p class="case__links"><a class="prose-link" href="${B}${c.service[0]}/">${c.service[1]}</a><a class="prose-link" href="${B}contact/#${c.service[0] === "clubs-sportifs" ? "devis-sport" : "devis"}">Demander un devis</a></p>` : ""}
           </div>
           <div class="case__shots${p.captures.length === 1 ? " case__shots--single" : ""}">
 ${p.captures.length ? p.captures.map((f, k) => `            <figure class="case__shot case__shot--${k}">${img(B, "assets/img/web/" + f, p.captures.length === 1 && p.previewAlt ? p.previewAlt : `${p.name} : capture ${k + 1} du site`, 1280, 800, ' loading="lazy"')}</figure>`).join("\n") : `            <figure class="case__shot case__shot--0" data-mock="${i}"></figure>`}
@@ -1370,7 +1370,7 @@ pages.push({
     B, kind: "fan", kw: "Graphisme et communication sportive", crumb: "Clubs sportifs",
     lines: ["Les clubs aussi", "ont leur <em>vitrine.</em>"],
     lead: `Affiche de match pour un joueur, série de visuels pour une agence, identité et site pour un club : MetriKs crée ${hl("des visuels pensés pour le football et ceux qui le font vivre.")}`,
-    ctas: btn(B + "contact/", "Parler de mon projet sportif") + btn("#visuels-football", "Voir l’offre graphisme", "line"),
+    ctas: btn(B + "contact/#devis-sport", "Parler de mon projet sportif") + btn("#visuels-football", "Voir l’offre graphisme", "line"),
     visual: visPosters(B),
   })}
 
@@ -1430,8 +1430,39 @@ pages.push({
 });
 
 /* ---------------- Contact ---------------- */
+const quoteMail = (subject, lines) => 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&amp;body=' + encodeURIComponent(lines.join('\r\n'));
+const quoteLinks = [
+  {
+    id: "devis-site", title: "Un site internet",
+    intro: "Création ou refonte : dites-nous ce que vous faites et ce que vous voulez que votre site vous apporte.",
+    label: "Écrire pour un devis de site",
+    mail: quoteMail("Demande de devis : création ou refonte de site", [
+      "Bonjour,", "", "Je voudrais un devis pour mon site internet.", "",
+      "Mon activité et ma ville : ", "Mon site actuel (si j’en ai un) : ",
+      "Ce que j’attends du site : ", "Ma période souhaitée (facultatif) : ", "", "Merci !",
+    ]),
+  },
+  {
+    id: "devis-sport", title: "Un projet sportif",
+    intro: "Une affiche, des visuels récurrents ou un site de club : précisez ce dont vous avez besoin et quand.",
+    label: "Écrire pour un devis sportif",
+    mail: quoteMail("Demande de devis : projet sportif", [
+      "Bonjour,", "", "Je voudrais un devis pour un projet sportif.", "",
+      "Club, joueur, coach ou agence : ", "Visuels ou site dont j’ai besoin : ",
+      "Date du match ou de livraison (si connue) : ", "", "Merci !",
+    ]),
+  },
+];
+const quoteSection = () => section({
+  id: "devis", cls: "devis", title: "Demander <em>un devis.</em>",
+  intro: "Choisissez votre type de projet : le bouton ouvre un e-mail avec les informations utiles à compléter. Rien ne part avant que vous l’envoyiez.",
+  content: '<div class="devis__grid">' + quoteLinks.map((q) =>
+    '<div class="devis__card" id="' + q.id + '"><h3>' + q.title + '</h3><p>' + q.intro + '</p>' + btn(q.mail, q.label, "line") + '</div>'
+  ).join('') + '</div><p class="devis__fallback">Vous préférez appeler ? Joignez MetriKs au <a class="prose-link" href="' + TEL + '">' + PHONE + '</a>. Vous pouvez aussi écrire directement à <a class="prose-link" href="mailto:' + EMAIL + '">' + EMAIL + '</a>.</p>',
+});
 pages.push({
   slug: "contact",
+  lastmod: "2026-12-14",
   title: "Contact et diagnostic offert · MetriKs, agence web",
   desc: "Réservez votre diagnostic offert de 45 minutes avec MetriKs, agence web à Montivilliers près du Havre. Sur place ou en visio, partout en France.",
   schema: [crumbsLd("contact", "Contact"), { "@type": "ContactPage", url: SITE + "contact/", about: { "@id": SITE + "#organization" } }],
@@ -1443,6 +1474,8 @@ pages.push({
             <a class="btn btn--line" href="${MAILTO}"><span>Réserver par e-mail</span></a>`,
     visual: visTicket(),
   })}
+
+    ${quoteSection()}
 
     ${quiz(B)}
 
