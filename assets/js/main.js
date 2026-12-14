@@ -7,6 +7,7 @@
   var PAGE = root.getAttribute("data-page") || "accueil";
   var isHome = PAGE === "accueil";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var compact = window.matchMedia("(max-width: 760px)").matches;
   var hasGsap = typeof window.gsap !== "undefined";
 
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -336,7 +337,9 @@
   if (hero) {
     // WebGL réel uniquement : sans carte graphique (rendu logiciel, robots comme PageSpeed),
     // la galerie 3D bloquerait le processeur, on garde alors l'image fixe.
-    var webgl = (function () {
+    var connection = navigator.connection;
+    var deferLowData = connection && (connection.saveData || (compact && /2g|3g/.test(connection.effectiveType || "")));
+    var webgl = !reduce && !deferLowData && (function () {
       try {
         var c = document.createElement("canvas");
         var gl = c.getContext("webgl2") || c.getContext("webgl");
@@ -378,6 +381,7 @@
         }
       });
       if (!scene) { root.classList.add("no-webgl"); return; }
+      root.classList.add("has-hero-scene");
       if (reduce || !hasGsap) { scene.staticMode(); scene.setIntro(1); }
       else if (introReady) scene.playIntro(0);
       var sync = function () {
@@ -401,12 +405,24 @@
         document.head.appendChild(s);
       });
     };
-    if (webgl) {
+    var bootScene = function () {
+      // Ne pas télécharger la galerie si le visiteur a déjà quitté le haut de page.
+      if (compact && window.scrollY > window.innerHeight) return;
       loadScene()
         .then(function () { return document.fonts && document.fonts.ready ? document.fonts.ready : null; })
         .then(function () { if (window.MetriksScene) startScene(); else root.classList.add("no-webgl"); })
         .catch(function () { root.classList.add("no-webgl"); });
-    } else root.classList.add("no-webgl");
+    };
+    if (!webgl) root.classList.add("no-webgl");
+    else if (!compact) bootScene();
+    else {
+      var scheduleScene = function () {
+        if ("requestIdleCallback" in window) window.requestIdleCallback(bootScene, { timeout: 1400 });
+        else window.setTimeout(bootScene, 250);
+      };
+      if (document.readyState === "complete") scheduleScene();
+      else window.addEventListener("load", scheduleScene, { once: true });
+    }
   }
 
   /* ------------------------------------------------------------------ */
@@ -424,7 +440,7 @@
 
   /* Lenis */
   var lenis = null;
-  if (window.Lenis) {
+  if (window.Lenis && !compact) {
     lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
     window.__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
@@ -446,76 +462,84 @@
   /* ------------------------------------------------------------------ */
   /* Transitions entre les pages                                         */
   /* ------------------------------------------------------------------ */
-  var leaving = false;
-  document.addEventListener("click", function (e) {
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var a = e.target.closest("a[href]");
-    if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
-    var href = a.getAttribute("href");
-    if (!href || href.charAt(0) === "#" || /^(mailto|tel):/.test(href)) return;
-    var url;
-    try { url = new URL(a.href, location.href); } catch (err) { return; }
-    if (url.origin !== location.origin) return;
-    if (url.pathname === location.pathname && url.hash) return;
-    e.preventDefault();
-    if (leaving) return;
-    leaving = true;
-    if (!menu.hidden) { menu.hidden = true; document.body.classList.remove("menu-open"); }
-    gsap.set(curtain, { autoAlpha: 1, pointerEvents: "auto" });
-    gsap.set(".curtain__word span", { yPercent: 0 });
-    gsap.set(".curtain__bar i", { scaleX: 0 });
-    gsap.timeline({ onComplete: function () { location.href = url.href; } })
-      .fromTo(curtain, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.6, ease: "expo.inOut" })
-      .to(".curtain__bar i", { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 0.2);
-  });
-  window.addEventListener("pageshow", function (e) {
-    if (!e.persisted) return;
-    leaving = false;
-    gsap.set(curtain, { clipPath: "inset(0 0 100% 0)", autoAlpha: 0, pointerEvents: "none" });
-  });
+  // Sur téléphone, le navigateur suit le lien immédiatement, sans rideau de sortie.
+  if (!compact) {
+    var leaving = false;
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest("a[href]");
+      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+      var href = a.getAttribute("href");
+      if (!href || href.charAt(0) === "#" || /^(mailto|tel):/.test(href)) return;
+      var url;
+      try { url = new URL(a.href, location.href); } catch (err) { return; }
+      if (url.origin !== location.origin) return;
+      if (url.pathname === location.pathname && url.hash) return;
+      e.preventDefault();
+      if (leaving) return;
+      leaving = true;
+      if (!menu.hidden) { menu.hidden = true; document.body.classList.remove("menu-open"); }
+      gsap.set(curtain, { autoAlpha: 1, pointerEvents: "auto" });
+      gsap.set(".curtain__word span", { yPercent: 0 });
+      gsap.set(".curtain__bar i", { scaleX: 0 });
+      gsap.timeline({ onComplete: function () { location.href = url.href; } })
+        .fromTo(curtain, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.6, ease: "expo.inOut" })
+        .to(".curtain__bar i", { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 0.2);
+    });
+    window.addEventListener("pageshow", function (e) {
+      if (!e.persisted) return;
+      leaving = false;
+      gsap.set(curtain, { clipPath: "inset(0 0 100% 0)", autoAlpha: 0, pointerEvents: "none" });
+    });
+  }
 
   /* ------------------------------------------------------------------ */
   /* Intro                                                               */
   /* ------------------------------------------------------------------ */
-  var fullIntro = isHome && !store.get("mk-intro");
-  store.set("mk-intro", "1");
-  document.body.classList.add("is-loading");
-  if (lenis) lenis.stop();
-
-  var titleLines = isHome ? ".hero__title .line > span" : ".phero__title .line > span, .phero__kw > span";
-  var titleAfter = isHome ? [".hero__lead", ".hero__actions", ".hero__ticker"] : [".crumbs", ".phero__lead", ".phero__actions"];
-  gsap.set(titleLines, { yPercent: 110 });
-  gsap.set(titleAfter, { opacity: 0, y: 24 });
-  gsap.set(".bug", { yPercent: -160 });
-  if (!isHome) gsap.set(".phero__visual", { opacity: 0, y: 50 });
-
-  var finishIntro = function () {
-    document.body.classList.remove("is-loading");
-    if (lenis) lenis.start();
-    gsap.set(curtain, { autoAlpha: 0, pointerEvents: "none" });
-    jumpToHash();
-  };
-  var intro = gsap.timeline({ defaults: { ease: "expo.out" }, onComplete: finishIntro });
-  var t0;
-  if (fullIntro) {
-    intro
-      .from(".curtain__word span", { yPercent: 110, duration: 0.9, stagger: 0.06 })
-      .to(".curtain__bar i", { scaleX: 1, duration: 0.9, ease: "power2.inOut" }, 0.1)
-      .to(".curtain__word .k", { rotate: -8, scale: 1.12, duration: 0.5, ease: "back.out(3)" }, 0.75)
-      .to(".curtain", { clipPath: "inset(0 0 100% 0)", duration: 1.0, ease: "expo.inOut" }, 1.1);
-    t0 = 1.5;
+  // Laisser le titre et les boutons utilisables dès l’affichage sur téléphone.
+  if (compact) {
+    introReady = true;
   } else {
-    gsap.set(".curtain__bar i", { scaleX: 1 });
-    intro.to(".curtain", { clipPath: "inset(0 0 100% 0)", duration: 0.9, ease: "expo.inOut" }, 0.05);
-    t0 = 0.45;
+    var fullIntro = isHome && !store.get("mk-intro");
+    store.set("mk-intro", "1");
+    document.body.classList.add("is-loading");
+    if (lenis) lenis.stop();
+
+    var titleLines = isHome ? ".hero__title .line > span" : ".phero__title .line > span, .phero__kw > span";
+    var titleAfter = isHome ? [".hero__lead", ".hero__actions", ".hero__ticker"] : [".crumbs", ".phero__lead", ".phero__actions"];
+    gsap.set(titleLines, { yPercent: 110 });
+    gsap.set(titleAfter, { opacity: 0, y: 24 });
+    gsap.set(".bug", { yPercent: -160 });
+    if (!isHome) gsap.set(".phero__visual", { opacity: 0, y: 50 });
+
+    var finishIntro = function () {
+      document.body.classList.remove("is-loading");
+      if (lenis) lenis.start();
+      gsap.set(curtain, { autoAlpha: 0, pointerEvents: "none" });
+      jumpToHash();
+    };
+    var intro = gsap.timeline({ defaults: { ease: "expo.out" }, onComplete: finishIntro });
+    var t0;
+    if (fullIntro) {
+      intro
+        .from(".curtain__word span", { yPercent: 110, duration: 0.9, stagger: 0.06 })
+        .to(".curtain__bar i", { scaleX: 1, duration: 0.9, ease: "power2.inOut" }, 0.1)
+        .to(".curtain__word .k", { rotate: -8, scale: 1.12, duration: 0.5, ease: "back.out(3)" }, 0.75)
+        .to(".curtain", { clipPath: "inset(0 0 100% 0)", duration: 1.0, ease: "expo.inOut" }, 1.1);
+      t0 = 1.5;
+    } else {
+      gsap.set(".curtain__bar i", { scaleX: 1 });
+      intro.to(".curtain", { clipPath: "inset(0 0 100% 0)", duration: 0.9, ease: "expo.inOut" }, 0.05);
+      t0 = 0.45;
+    }
+    intro
+      .add(function () { curtain.style.pointerEvents = "none"; }, t0 - 0.2)
+      .add(function () { introReady = true; if (scene) scene.playIntro(0); }, t0 - 0.4)
+      .to(titleLines, { yPercent: 0, duration: 1.2, stagger: 0.09 }, t0)
+      .to(titleAfter, { opacity: 1, y: 0, duration: 1, stagger: 0.08 }, t0 + 0.4)
+      .to(".bug", { yPercent: 0, duration: 1, clearProps: "transform" }, t0 + 0.4);
+    if (!isHome) intro.to(".phero__visual", { opacity: 1, y: 0, duration: 1.4, onStart: pheroVisual }, t0 + 0.15);
   }
-  intro
-    .add(function () { curtain.style.pointerEvents = "none"; }, t0 - 0.2)
-    .add(function () { introReady = true; if (scene) scene.playIntro(0); }, t0 - 0.4)
-    .to(titleLines, { yPercent: 0, duration: 1.2, stagger: 0.09 }, t0)
-    .to(titleAfter, { opacity: 1, y: 0, duration: 1, stagger: 0.08 }, t0 + 0.4)
-    .to(".bug", { yPercent: 0, duration: 1, clearProps: "transform" }, t0 + 0.4);
-  if (!isHome) intro.to(".phero__visual", { opacity: 1, y: 0, duration: 1.4, onStart: pheroVisual }, t0 + 0.15);
 
   function jumpToHash() {
     if (!location.hash || location.hash.length < 2) return;
@@ -571,6 +595,7 @@
   /* ------------------------------------------------------------------ */
   var phero = $(".phero");
   if (phero) {
+    if (compact) pheroVisual();
     gsap.to(".phero__dial .dial", {
       rotation: 70, ease: "none",
       scrollTrigger: { trigger: phero, start: "top top", end: "bottom top", scrub: true }

@@ -138,6 +138,12 @@ html { scrollbar-color: var(--signal) var(--ink); scrollbar-width: thin; }
 .curtain__bar { width: min(280px, 60vw); height: 2px; background: var(--line); overflow: hidden; }
 .curtain__bar i { display: block; height: 100%; width: 100%; background: var(--signal); transform: scaleX(0); transform-origin: left; }
 html:not(.js) .curtain { display: none; }
+@media (max-width: 760px) {
+  .curtain { display: none !important; }
+  html:not(.has-hero-scene) .hero .hero__fallback { display: block; }
+  html:not(.has-hero-scene) .hero .hero__ticker { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { .curtain { display: none !important; } }
 
 /* ---------- Score bug (header) ---------- */
 .bug {
