@@ -891,6 +891,12 @@ html[data-palette="doux"] {
 .case__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 32px; }
 .case__tags li { padding: 7px 14px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: .82rem; color: var(--chalk-2); }
 .case__shots { position: relative; aspect-ratio: 1.22; }
+.case__shots--single { aspect-ratio: 16 / 10; }
+.case__shots--single .case__shot { width: 100%; }
+.case__detail { margin-top: 12px; }
+.case__links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; }
+.prose-link { text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: .2em; }
+
 .case__shot { aspect-ratio: 16 / 10; }
 .case__shot--0 { left: 0; top: 0; width: 80%; }
 .case__shot--1 { right: 0; top: 36%; width: 52%; z-index: 2; }

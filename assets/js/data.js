@@ -98,12 +98,20 @@ window.METRIKS = {
       url: "https://bayeux-fc.fr/",
       captures: ["bayeux-fc-1.webp", "bayeux-fc-2.webp", "bayeux-fc-3.webp"],
       tone: ["#005ca7", "#f2f2f2", "#ffd100"]
+    },
+    {
+      slug: "gilles-peinture",
+      name: "Gilles Peinture",
+      place: "Saint-Léonard",
+      sector: "Peinture intérieure & extérieure",
+      url: "https://www.gillespeinture.fr/",
+      captures: ["gilles-peinture-1.webp"],
+      previewAlt: "Visuel de Gilles Peinture et d’un chantier de peinture",
+      listOnly: true
     }
     /* À ajouter quand les sites seront en ligne :
     { slug: "nh-services", name: "NH Services", place: "Le Havre", sector: "Nettoyage professionnel",
-      url: "https://nh-services.net/", captures: ["nh-services-1.webp"], tone: ["#eaf3f8", "#0f2a3d", "#2a9bd6"] },
-    { slug: "gilles-peinture", name: "Gilles Peinture", place: "Saint-Léonard", sector: "Peinture intérieure & extérieure",
-      url: "", captures: ["gilles-peinture-1.webp"], tone: ["#f6f4ef", "#1d1d1b", "#3f7f5f"] }
+      url: "https://nh-services.net/", captures: ["nh-services-1.webp"], tone: ["#eaf3f8", "#0f2a3d", "#2a9bd6"] }
     */
   ]
 };
