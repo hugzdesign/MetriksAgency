@@ -647,9 +647,9 @@ const pages = [];
 pages.push({
   slug: "",
   home: true,
-  lastmod: "2026-12-14",
+  lastmod: "2026-12-28",
   title: "Agence web Le Havre et Montivilliers | MetriKs Agency",
-  desc: "Sites sur mesure, référencement local et identité visuelle pour artisans et entreprises au Havre et à Montivilliers. Diagnostic offert de 45 min.",
+  desc: "Création de sites internet et référencement local au Havre et à Montivilliers. Découvrez nos réalisations et demandez un devis. Diagnostic offert.",
   schema: [ORG, { "@type": "WebSite", "@id": SITE + "#website", url: SITE, name: "MetriKs Agency", inLanguage: "fr-FR", publisher: { "@id": SITE + "#organization" } }],
   main: (B) => `<!-- HERO -->
     <section class="hero" id="top" aria-labelledby="hero-title">
@@ -721,10 +721,10 @@ pages.push({
       <div class="wrap">
         <div class="sites__head">
           <h2 class="h-xl split" id="sites-title">Des sites qui font<br />sonner le <em>téléphone.</em></h2>
-          <p>Chaque site MetriKs part de votre métier et de vos clients, avec un seul objectif : que la personne qui le visite ${hl("décroche son téléphone ou pousse votre porte.")}</p>
+          <p>À Montivilliers, le site de l'<a class="prose-link" href="${B}realisations/#case-institut-beaute-montivilliers">Institut de Beauté</a> mène des soins à la réservation. Pour <a class="prose-link" href="${B}realisations/#case-gilles-peinture">Gilles Peinture</a>, près de Fécamp, la galerie montre les chantiers avant de demander un devis.</p>
         </div>
         <ol class="projects" data-projects></ol>
-        <div class="more">${btn(B + "realisations/", "Toutes les réalisations", "line")}</div>
+        <div class="more">${btn(B + "realisations/", "Toutes les réalisations", "line")}${btn(B + "contact/#devis", "Demander un devis")}</div>
       </div>
       <div class="preview" aria-hidden="true"><div class="preview__inner"></div></div>
     </section>
